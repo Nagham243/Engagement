@@ -307,21 +307,72 @@ html.ar #hook-tagline {
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 18px 48px;
-    background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 52px;
+    background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 50%, var(--gold-light) 100%);
     border: none;
-    border-radius: 50px;
     color: var(--navy-deepest);
     font-family: var(--font-display);
     font-size: 1.1rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
     overflow: hidden;
     opacity: 0;
     transform: translateY(20px);
-    transition: all 0.8s var(--ease-out-expo);
+    transition: opacity 0.8s var(--ease-out-expo),
+                transform 0.8s var(--ease-out-expo),
+                filter 0.3s ease;
+    /* jewel-cut octagonal shape */
+    clip-path: polygon(
+        22px 0%, calc(100% - 22px) 0%,
+        100% 22px, 100% calc(100% - 22px),
+        calc(100% - 22px) 100%, 22px 100%,
+        0% calc(100% - 22px), 0% 22px
+    );
+    filter: drop-shadow(0 0 18px rgba(212,175,55,0.55));
+}
+
+/* pulsing outer ring */
+#open-invitation::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    clip-path: polygon(
+        28px 0%, calc(100% - 28px) 0%,
+        100% 28px, 100% calc(100% - 28px),
+        calc(100% - 28px) 100%, 28px 100%,
+        0% calc(100% - 28px), 0% 28px
+    );
+    background: transparent;
+    border: 1.5px solid rgba(212,175,55,0.5);
+    animation: ringPulse 2.4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes ringPulse {
+    0%, 100% { opacity: 0.5; transform: scale(1);    }
+    50%       { opacity: 1;   transform: scale(1.04); }
+}
+
+/* shimmer sweep */
+#open-invitation .btn-glow {
+    position: absolute;
+    top: 0; left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+    transform: skewX(-20deg);
+    animation: shimmerSweep 3.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes shimmerSweep {
+    0%   { left: -75%; opacity: 0; }
+    20%  { opacity: 1; }
+    60%  { left: 125%; opacity: 0; }
+    100% { left: 125%; opacity: 0; }
 }
 
 html.ar #open-invitation {
@@ -336,24 +387,8 @@ html.ar #open-invitation {
 }
 
 #open-invitation:hover {
-    transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 8px 40px var(--gold-glow),
-                0 0 60px rgba(212, 175, 55, 0.2);
-}
-
-#open-invitation .btn-glow {
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 60%);
-    animation: btnGlowMove 3s ease-in-out infinite;
-}
-
-@keyframes btnGlowMove {
-    0%, 100% { transform: translate(-30%, -30%); }
-    50% { transform: translate(30%, 30%); }
+    transform: translateY(-4px) scale(1.04);
+    filter: drop-shadow(0 6px 32px rgba(212,175,55,0.85));
 }
 
 .hook-text-hidden {
@@ -1780,6 +1815,78 @@ html.ar .footer-names {
 
     .hero-monogram {
         gap: 8px;
+    }
+
+    /* Hook screen — elegant tagline above constellation */
+    #hook-overlay {
+        height: 100vh;
+        justify-content: center;
+        gap: 24px;
+        padding: 0 20px;
+        width: 100%;
+    }
+
+    #hook-tagline {
+        position: absolute;
+        top: 11vh;
+        left: 24px;
+        right: 24px;
+        display: flex;
+        align-items: center;
+        gap: 0;
+        font-size: 0.65rem;
+        letter-spacing: 0.18em;
+        color: var(--gold-light);
+        text-shadow: 0 0 24px var(--gold-glow), 0 0 60px rgba(212,175,55,0.15);
+        white-space: nowrap;
+    }
+
+    #hook-tagline::before,
+    #hook-tagline::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--gold));
+        opacity: 0.45;
+    }
+
+    #hook-tagline::after {
+        background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    #hook-tagline .en,
+    #hook-tagline .ar {
+        padding: 0 10px;
+        white-space: nowrap;
+    }
+
+    html.ar #hook-tagline {
+        font-size: 0.8rem;
+        letter-spacing: 0;
+    }
+
+    .hook-letter-n,
+    .hook-letter-m {
+        font-size: 2.8rem;
+    }
+
+    .hook-heart {
+        font-size: 1.3rem;
+    }
+
+    /* Pin button to bottom so full constellation is visible */
+    #hook-overlay #open-invitation {
+        position: absolute;
+        bottom: 9vh;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        padding: 16px 40px;
+        font-size: 0.95rem;
+    }
+
+    #hook-overlay #open-invitation.visible {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
     }
 
     #lang-toggle {
