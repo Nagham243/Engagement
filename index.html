@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouran & Mohamed — Engagement 💍</title>
+    <meta name="description" content="You're invited to celebrate the engagement of Nouran & Mohamed | أنت مدعو لحضور خطوبة نوران ومحمد">
+    <meta property="og:title" content="Nouran & Mohamed — Engagement 💍">
+    <meta property="og:description" content="Join us in celebrating our love story">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- LANGUAGE TOGGLE (Fixed) -->
+    <!-- ═══════════════════════════════════════════ -->
+    <button id="lang-toggle" aria-label="Toggle Language">
+        <span class="en">عربي</span>
+        <span class="ar">English</span>
+    </button>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- MUSIC PLAYER (Fixed) -->
+    <!-- ═══════════════════════════════════════════ -->
+    <button id="music-toggle" aria-label="Toggle Music">
+        <span class="music-icon">♪</span>
+        <span class="music-bars">
+            <span></span><span></span><span></span>
+        </span>
+    </button>
+    <audio id="bg-music" loop preload="auto">
+        <source src="static/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- HOOK SCREEN — The Constellation Connection -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="hook" aria-label="Opening Animation">
+        <canvas id="starfield"></canvas>
+
+        <div id="hook-overlay">
+            <p id="hook-tagline" class="hook-text-hidden">
+                <span class="en">A love written in the stars</span>
+                <span class="ar">حب مكتوب في النجوم</span>
+            </p>
+
+            <div id="hook-names" class="hook-text-hidden">
+                <span class="hook-letter-n">N</span>
+                <span class="hook-heart">❤️</span>
+                <span class="hook-letter-m">M</span>
+            </div>
+
+            <button id="open-invitation" class="hook-text-hidden">
+                <span class="en">✨ Witness the Moment</span>
+                <span class="ar">✨ شاهد اللحظة</span>
+                <span class="btn-glow"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- MAIN INVITATION -->
+    <!-- ═══════════════════════════════════════════ -->
+    <main id="invitation" class="invitation-hidden">
+
+        <!-- ─── HERO SECTION ─── -->
+        <section id="hero" class="section">
+            <video class="hero-video-bg" autoplay muted loop playsinline aria-hidden="true">
+                <source src="static/hero-bg.mp4" type="video/mp4">
+            </video>
+            <div class="hero-video-overlay" aria-hidden="true"></div>
+            <div class="hero-particles" aria-hidden="true"></div>
+            <div class="section-content hero-content">
+                <div class="hero-monogram" aria-hidden="true">
+                    <span>N</span>
+                    <span class="monogram-ampersand">💍</span>
+                    <span>M</span>
+                </div>
+                <h1 class="hero-names">
+                    <span class="en">Nouran & Mohamed</span>
+                    <span class="ar">نوران ومحمد</span>
+                </h1>
+                <p class="hero-subtitle">
+                    <span class="en">Are Getting Engaged!</span>
+                    <span class="ar">بيخطبوا! 💍</span>
+                </p>
+                <div class="hero-date">
+                    <span class="en">June 16, 2026</span>
+                    <span class="ar">١٦ يونيو ٢٠٢٦</span>
+                </div>
+                <div class="hero-scroll-indicator" aria-hidden="true">
+                    <span class="en">Scroll Down</span>
+                    <span class="ar">اسحب لتحت</span>
+                    <div class="scroll-arrow">↓</div>
+                </div>
+            </div>
+            <div class="hero-ornament hero-ornament-top" aria-hidden="true"></div>
+            <div class="hero-ornament hero-ornament-bottom" aria-hidden="true"></div>
+        </section>
+
+        <!-- ─── COUNTDOWN SECTION ─── -->
+        <section id="countdown" class="section">
+            <div class="section-content">
+                <h2 class="section-title reveal-on-scroll">
+                    <span class="en">Counting Every Heartbeat ❤️</span>
+                    <span class="ar">بنعد كل لحظة 💓</span>
+                </h2>
+                <div class="countdown-grid reveal-on-scroll">
+                    <div class="countdown-card">
+                        <div class="countdown-number" id="cd-days">00</div>
+                        <div class="countdown-label">
+                            <span class="en">Days</span>
+                            <span class="ar">يوم</span>
+                        </div>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-card">
+                        <div class="countdown-number" id="cd-hours">00</div>
+                        <div class="countdown-label">
+                            <span class="en">Hours</span>
+                            <span class="ar">ساعة</span>
+                        </div>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-card">
+                        <div class="countdown-number" id="cd-minutes">00</div>
+                        <div class="countdown-label">
+                            <span class="en">Minutes</span>
+                            <span class="ar">دقيقة</span>
+                        </div>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-card">
+                        <div class="countdown-number" id="cd-seconds">00</div>
+                        <div class="countdown-label">
+                            <span class="en">Seconds</span>
+                            <span class="ar">ثانية</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── LOVE STORY TIMELINE ─── -->
+        <section id="story" class="section">
+            <div class="section-content">
+                <h2 class="section-title reveal-on-scroll">
+                    <span class="en">Our Journey</span>
+                    <span class="ar">رحلتنا 💫</span>
+                </h2>
+                <div class="timeline">
+                    <!-- Milestone 1 -->
+                    <div class="timeline-item reveal-on-scroll" data-side="left">
+                        <div class="timeline-dot">
+                            <span>🌟</span>
+                        </div>
+                        <div class="timeline-card">
+                            <div class="timeline-image">
+                                <img src="static/timeline1.jpg" alt="When we first met" onerror="this.parentElement.classList.add('no-image')">
+                                <div class="timeline-image-placeholder">📷</div>
+                            </div>
+                            <div class="timeline-card-content">
+                                <h3>
+                                    <span class="en">When We First Met</span>
+                                    <span class="ar">أول مرة اتقابلنا</span>
+                                </h3>
+                                <p>
+                                    <span class="en">Our paths crossed and nothing was ever the same. It was the kind of moment that changes everything — a glance, a smile, and the start of forever.</span>
+                                    <span class="ar">اتقابلنا وكل حاجة اتغيرت. كانت لحظة من اللحظات اللي بتغير كل حاجة — نظرة، ابتسامة، وبداية حكاية عمرها ما هتخلص.</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 2 -->
+                    <div class="timeline-item reveal-on-scroll" data-side="right">
+                        <div class="timeline-dot">
+                            <span>💬</span>
+                        </div>
+                        <div class="timeline-card">
+                            <div class="timeline-image">
+                                <img src="static/timeline2.jpg" alt="The first conversation" onerror="this.parentElement.classList.add('no-image')">
+                                <div class="timeline-image-placeholder">📷</div>
+                            </div>
+                            <div class="timeline-card-content">
+                                <h3>
+                                    <span class="en">The First Conversation</span>
+                                    <span class="ar">أول كلام</span>
+                                </h3>
+                                <p>
+                                    <span class="en">Hours felt like minutes when we talked. We discovered a connection so deep, it felt like we had known each other in another lifetime.</span>
+                                    <span class="ar">الساعات كانت بتعدي ثواني وإحنا بنتكلم. اكتشفنا إن بينا حاجة مختلفة، كأننا عارفين بعض من زمان.</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 3 -->
+                    <div class="timeline-item reveal-on-scroll" data-side="left">
+                        <div class="timeline-dot">
+                            <span>❤️</span>
+                        </div>
+                        <div class="timeline-card">
+                            <div class="timeline-image">
+                                <img src="static/timeline3.jpg" alt="When we knew" onerror="this.parentElement.classList.add('no-image')">
+                                <div class="timeline-image-placeholder">📷</div>
+                            </div>
+                            <div class="timeline-card-content">
+                                <h3>
+                                    <span class="en">When We Knew</span>
+                                    <span class="ar">لما عرفنا</span>
+                                </h3>
+                                <p>
+                                    <span class="en">Some things you just know in your heart. No words needed — just a feeling that this is the person you want to spend your life with.</span>
+                                    <span class="ar">في حاجات قلبك بيعرفها قبل عقلك. مفيش كلام يوصف الإحساس — بس عرفنا إن دي الحكاية اللي عايزينها.</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 4 -->
+                    <div class="timeline-item reveal-on-scroll" data-side="right">
+                        <div class="timeline-dot">
+                            <span>💍</span>
+                        </div>
+                        <div class="timeline-card">
+                            <div class="timeline-image">
+                                <img src="static/timeline4.jpg" alt="The proposal" onerror="this.parentElement.classList.add('no-image')">
+                                <div class="timeline-image-placeholder">📷</div>
+                            </div>
+                            <div class="timeline-card-content">
+                                <h3>
+                                    <span class="en">The Engagement</span>
+                                    <span class="ar">الخطوبة</span>
+                                </h3>
+                                <p>
+                                    <span class="en">The beginning of forever. A moment we'll cherish for the rest of our lives — surrounded by love, joy, and the promise of a beautiful future together.</span>
+                                    <span class="ar">بداية للأبد. لحظة هنفتكرها طول عمرنا — وسط حب وفرحة ووعد بمستقبل جميل مع بعض.</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── GALLERY SECTION ─── -->
+        <section id="gallery" class="section">
+            <div class="section-content">
+                <h2 class="section-title reveal-on-scroll">
+                    <span class="en">Our Moments</span>
+                    <span class="ar">لحظاتنا 📸</span>
+                </h2>
+                <p class="section-subtitle reveal-on-scroll">
+                    <span class="en">Moments that matter the most</span>
+                    <span class="ar">لحظات مش بتتنسي</span>
+                </p>
+                <div class="gallery-grid reveal-on-scroll">
+                    <div class="gallery-item">
+                        <img src="static/photo1.jpg" alt="Nouran & Mohamed" onerror="this.parentElement.classList.add('no-image')">
+                        <div class="gallery-placeholder">
+                            <span>📷</span>
+                            <small>photo1.jpg</small>
+                        </div>
+                        <div class="gallery-overlay"></div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="static/photo2.jpg" alt="Nouran & Mohamed" onerror="this.parentElement.classList.add('no-image')">
+                        <div class="gallery-placeholder">
+                            <span>📷</span>
+                            <small>photo2.jpg</small>
+                        </div>
+                        <div class="gallery-overlay"></div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="static/photo3.jpg" alt="Nouran & Mohamed" onerror="this.parentElement.classList.add('no-image')">
+                        <div class="gallery-placeholder">
+                            <span>📷</span>
+                            <small>photo3.jpg</small>
+                        </div>
+                        <div class="gallery-overlay"></div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="static/photo4.jpg" alt="Nouran & Mohamed" onerror="this.parentElement.classList.add('no-image')">
+                        <div class="gallery-placeholder">
+                            <span>📷</span>
+                            <small>photo4.jpg</small>
+                        </div>
+                        <div class="gallery-overlay"></div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="static/photo5.jpg" alt="Nouran & Mohamed" onerror="this.parentElement.classList.add('no-image')">
+                        <div class="gallery-placeholder">
+                            <span>📷</span>
+                            <small>photo5.jpg</small>
+                        </div>
+                        <div class="gallery-overlay"></div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="static/photo6.jpg" alt="Nouran & Mohamed" onerror="this.parentElement.classList.add('no-image')">
+                        <div class="gallery-placeholder">
+                            <span>📷</span>
+                            <small>photo6.jpg</small>
+                        </div>
+                        <div class="gallery-overlay"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── QURAN VERSE / QUOTES ─── -->
+        <section id="quotes" class="section">
+            <div class="section-content">
+                <div class="quote-container reveal-on-scroll">
+                    <div class="quote-ornament" aria-hidden="true">❦</div>
+                    <blockquote class="quote-verse">
+                        <p class="quote-arabic">
+                            وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+                        </p>
+                        <p class="quote-translation">
+                            <span class="en">"And among His signs is that He created for you mates from among yourselves, that you may dwell in tranquility with them, and He has put love and mercy between your hearts."</span>
+                            <span class="ar">"ومن آياته إنه خلقلكم من نفسكم أزواج عشان تسكنوا ليها وخلق بينكم مودة ورحمة"</span>
+                        </p>
+                        <cite>
+                            <span class="en">Quran — Ar-Rum (30:21)</span>
+                            <span class="ar">القرآن الكريم — الروم (٣٠:٢١)</span>
+                        </cite>
+                    </blockquote>
+                    <div class="quote-ornament quote-ornament-bottom" aria-hidden="true">❦</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── EVENT DETAILS ─── -->
+        <section id="details" class="section">
+            <div class="section-content">
+                <h2 class="section-title reveal-on-scroll">
+                    <span class="en">Celebration Details</span>
+                    <span class="ar">تفاصيل الحفلة 🎉</span>
+                </h2>
+                <div class="details-grid reveal-on-scroll">
+                    <div class="detail-card">
+                        <div class="detail-icon">📅</div>
+                        <h3>
+                            <span class="en">Date</span>
+                            <span class="ar">التاريخ</span>
+                        </h3>
+                        <p>
+                            <span class="en">Tuesday, June 16, 2026</span>
+                            <span class="ar">الثلاثاء، ١٦ يونيو ٢٠٢٦</span>
+                        </p>
+                    </div>
+                    <div class="detail-card">
+                        <div class="detail-icon">🕖</div>
+                        <h3>
+                            <span class="en">Time</span>
+                            <span class="ar">الوقت</span>
+                        </h3>
+                        <p>
+                            <span class="en">7:00 PM</span>
+                            <span class="ar">٧:٠٠ مساءً</span>
+                        </p>
+                    </div>
+                    <div class="detail-card">
+                        <div class="detail-icon">📍</div>
+                        <h3>
+                            <span class="en">Venue</span>
+                            <span class="ar">المكان</span>
+                        </h3>
+                        <p>
+                            <span class="en">Cairo, Egypt</span>
+                            <span class="ar">القاهرة، مصر</span>
+                        </p>
+                    </div>
+                    <div class="detail-card">
+                        <div class="detail-icon">👗</div>
+                        <h3>
+                            <span class="en">Dress Code</span>
+                            <span class="ar">اللبس</span>
+                        </h3>
+                        <p>
+                            <span class="en">Formal Elegant</span>
+                            <span class="ar">رسمي وأنيق</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="details-actions reveal-on-scroll">
+                    <a href="https://www.google.com/maps/search/Cairo+Egypt" target="_blank" rel="noopener" class="detail-btn" id="btn-map">
+                        <span class="en">📍 View on Map</span>
+                        <span class="ar">📍 شوف المكان على الخريطة</span>
+                    </a>
+                    <a href="#" id="btn-calendar" class="detail-btn">
+                        <span class="en">📅 Add to Calendar</span>
+                        <span class="ar">📅 ضيف على الكالندر</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── RSVP SECTION ─── -->
+        <section id="rsvp" class="section">
+            <div class="section-content">
+                <h2 class="section-title reveal-on-scroll">
+                    <span class="en">Will You Join Us?</span>
+                    <span class="ar">هتيجي تفرح معانا؟ 🥳</span>
+                </h2>
+                <p class="section-subtitle reveal-on-scroll">
+                    <span class="en">Let us know you'll be there to share our joy</span>
+                    <span class="ar">قولنا إنك هتيجي تشاركنا الفرحة</span>
+                </p>
+                <form id="rsvp-form" class="rsvp-form reveal-on-scroll" novalidate>
+                    <div class="form-group">
+                        <label for="rsvp-name">
+                            <span class="en">Your Name</span>
+                            <span class="ar">اسمك</span>
+                        </label>
+                        <input type="text" id="rsvp-name" required
+                               placeholder="">
+                    </div>
+                    <div class="form-group">
+                        <label for="rsvp-guests">
+                            <span class="en">Number of Guests</span>
+                            <span class="ar">عدد المدعوين</span>
+                        </label>
+                        <select id="rsvp-guests">
+                            <option value="1">1</option>
+                            <option value="2" selected>2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5+</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="rsvp-message">
+                            <span class="en">A Special Message (optional)</span>
+                            <span class="ar">رسالة خاصة (اختياري)</span>
+                        </label>
+                        <textarea id="rsvp-message" rows="3" placeholder=""></textarea>
+                    </div>
+                    <button type="submit" id="rsvp-submit" class="btn-primary">
+                        <span class="en">Confirm Attendance 🎉</span>
+                        <span class="ar">أكد الحضور 🎉</span>
+                        <span class="btn-glow"></span>
+                    </button>
+                </form>
+                <div id="rsvp-success" class="rsvp-success" style="display:none;">
+                    <div class="success-checkmark">✓</div>
+                    <h3>
+                        <span class="en">We Can't Wait to See You!</span>
+                        <span class="ar">مستنيينك بفارغ الصبر! 🤩</span>
+                    </h3>
+                    <p>
+                        <span class="en">Thank you for confirming. See you at the celebration!</span>
+                        <span class="ar">شكراً لتأكيدك. نشوفك في الحفلة!</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── WISHES WALL ─── -->
+        <section id="wishes" class="section">
+            <div class="section-content">
+                <h2 class="section-title reveal-on-scroll">
+                    <span class="en">Send Your Love</span>
+                    <span class="ar">ابعت تهنئتك 💌</span>
+                </h2>
+                <p class="section-subtitle reveal-on-scroll">
+                    <span class="en">Leave a warm message for the happy couple</span>
+                    <span class="ar">اتركوا رسالة للعروسين</span>
+                </p>
+
+                <div class="wishes-form-container reveal-on-scroll">
+                    <form id="wishes-form" class="wishes-form-card">
+                        <div class="wishes-form-fields">
+                            <input type="text" id="wish-name" required placeholder="" aria-label="Your name">
+                            <textarea id="wish-text" required rows="3" placeholder="" aria-label="Your message"></textarea>
+                        </div>
+                        <button type="submit" class="btn-wish-submit">
+                            <span class="en">Send 📩</span>
+                            <span class="ar">ابعت 📩</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="wishes-wall-header reveal-on-scroll">
+                    <div class="wall-line"></div>
+                    <span class="wall-label">
+                        <span class="en">✦ Messages Wall ✦</span>
+                        <span class="ar">✦ جدار التهاني ✦</span>
+                    </span>
+                    <div class="wall-line"></div>
+                </div>
+
+                <div id="wishes-wall" class="wishes-grid reveal-on-scroll">
+                    <!-- Wishes rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── FOOTER ─── -->
+        <footer id="footer" class="section">
+            <div class="section-content footer-content">
+                <div class="footer-hearts" aria-hidden="true">
+                    <span>💍</span>
+                </div>
+                <h2 class="footer-names">
+                    <span class="en">Nouran & Mohamed</span>
+                    <span class="ar">نوران ومحمد</span>
+                </h2>
+                <p class="footer-date">16.06.2026</p>
+                <p class="footer-message">
+                    <span class="en">See you there!</span>
+                    <span class="ar">نشوفكم هناك! 🤍</span>
+                </p>
+                <p class="footer-hashtag">#NouranAndMohamed</p>
+                <div class="footer-ornament" aria-hidden="true">
+                    ✦ · ✦ · ✦
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- GALLERY LIGHTBOX -->
+    <div id="lightbox" class="lightbox" style="display:none;">
+        <button id="lightbox-close" class="lightbox-close" aria-label="Close">×</button>
+        <img id="lightbox-img" src="" alt="Gallery photo">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
